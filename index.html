@@ -39,6 +39,7 @@ a {
 button {
     font-family:inherit;
     cursor:pointer;
+    border-radius:8px;
 }
 
 .container {
@@ -49,10 +50,13 @@ button {
 
 /* TOPBAR */
 .topbar {
+    position:relative;
+    z-index:11;
     text-align:center;
-    background:var(--gold);
-    color:#21170f;
-    padding:10px;
+    background:#d0a77f;
+    color:#352116;
+    padding:10px 24px;
+    border-bottom:1px solid #edcda8;
     font-size:10px;
     letter-spacing:3px;
     font-weight:700;
@@ -71,7 +75,14 @@ header {
     display:flex;
     justify-content:space-between;
     align-items:center;
-    border-bottom:1px solid #ffffff25;
+    margin-top:10px;
+    padding:0 20px;
+    border:1px solid #d5b18a55;
+    border-radius:12px;
+    background:rgba(23,18,15,.82);
+    backdrop-filter:blur(12px);
+    -webkit-backdrop-filter:blur(12px);
+    box-shadow:0 12px 30px rgba(15,10,7,.18);
 }
 
 .logo {
@@ -103,6 +114,7 @@ header {
 .nav-btn {
     border:1px solid var(--gold);
     padding:13px 20px;
+    border-radius:8px;
 }
 
 .menu-toggle {
@@ -164,6 +176,7 @@ header {
     font-weight:700;
     letter-spacing:1px;
     border:0;
+    border-radius:8px;
     transition:.3s;
 }
 
@@ -180,12 +193,43 @@ header {
 }
 
 .marquee {
-    background:var(--gold);
-    color:#24170f;
+    background:var(--dark);
+    border-top:1px solid #c0916840;
+    border-bottom:1px solid #c0916840;
+    color:#cbbdad;
+    padding:17px 5%;
+}
+
+.marquee-track {
+    max-width:1350px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    align-items:center;
+}
+
+.marquee-item {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    font-size:9px;
+    font-weight:700;
+    letter-spacing:2px;
     text-align:center;
-    padding:20px;
-    font-family:'Playfair Display',serif;
-    letter-spacing:3px;
+}
+
+.marquee-item:not(:last-child) {
+    border-right:1px solid #c0916840;
+}
+
+.marquee-item::before {
+    content:'';
+    width:4px;
+    height:4px;
+    flex:0 0 4px;
+    border-radius:50%;
+    background:var(--gold);
 }
 
 /* SECTIONS */
@@ -261,6 +305,7 @@ section {
 
 .category-btn {
     border:1px solid #ffffff30;
+    border-radius:8px;
     background:transparent;
     color:#cdbfb1;
     padding:12px 21px;
@@ -284,6 +329,7 @@ section {
 .product-card {
     background:var(--card);
     border:1px solid #ffffff12;
+    border-radius:8px;
     overflow:hidden;
     transition:.3s;
     animation:appear .4s;
@@ -371,6 +417,7 @@ section {
 
 .order-btn {
     background:transparent;
+    border-radius:8px;
     border:1px solid var(--gold);
     color:var(--cream);
     padding:10px 15px;
@@ -446,6 +493,7 @@ section {
     padding:38px 30px;
     background:#fff;
     border:1px solid #e2d7c9;
+    border-radius:8px;
 }
 
 .service-card .number {
@@ -549,28 +597,63 @@ footer p {
         width:90%;
     }
 
+    .topbar {
+        padding:8px 12px;
+        font-size:9px;
+        letter-spacing:2px;
+    }
+
+    header {
+        top:29px;
+    }
+
     .navbar {
-        height:75px;
+        height:68px;
+        margin-top:8px;
+        padding:0 12px;
+        border-radius:10px;
     }
 
     .logo {
-        font-size:25px;
+        font-size:24px;
+        letter-spacing:3px;
     }
 
     .menu-toggle {
-        display:block;
+        display:grid;
+        place-items:center;
+        width:44px;
+        height:44px;
+        border:1px solid #ffffff30;
+        background:transparent;
+        color:var(--cream);
+        font-size:21px;
     }
 
     .nav-links {
         display:none;
         position:absolute;
-        top:75px;
-        left:0;
-        width:100%;
+        top:68px;
+        left:5%;
+        width:90%;
         background:#211913;
-        padding:25px 6%;
+        border:1px solid #ffffff20;
+        border-radius:6px;
+        padding:12px;
         flex-direction:column;
-        align-items:flex-start;
+        align-items:stretch;
+        gap:0;
+        box-shadow:0 18px 40px rgba(0,0,0,.35);
+    }
+
+    .nav-links a {
+        padding:14px 12px;
+        font-size:12px;
+    }
+
+    .nav-links .nav-btn {
+        margin-top:8px;
+        text-align:center;
     }
 
     .nav-links.active {
@@ -578,93 +661,242 @@ footer p {
     }
 
     .hero {
-        min-height:690px;
+        min-height:620px;
+        align-items:flex-end;
+        background:
+        linear-gradient(180deg,rgba(15,11,9,.25) 0%,rgba(15,11,9,.86) 58%,rgba(15,11,9,.98) 100%),
+        url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000')
+        center/cover;
+    }
+
+    .hero-content {
+        padding:110px 0 58px;
+    }
+
+    .eyebrow,
+    .section-label {
+        margin-bottom:16px;
+        letter-spacing:3px;
     }
 
     .hero h1 {
-        font-size:54px;
+        font-size:48px;
+        line-height:1.04;
+        margin-bottom:18px;
+    }
+
+    .hero p {
+        max-width:100%;
+        font-size:12px;
+        line-height:1.8;
+        margin-bottom:24px;
+    }
+
+    .hero-content .btn {
+        display:block;
+        width:100%;
+        text-align:center;
+        margin:0 0 10px;
+    }
+
+    .marquee {
+        padding:13px 4%;
+    }
+
+    .marquee-track {
+        grid-template-columns:repeat(2,1fr);
+        row-gap:10px;
+    }
+
+    .marquee-item {
+        font-size:8px;
+        letter-spacing:1.2px;
+    }
+
+    .marquee-item:nth-child(2) {
+        border-right:0;
+    }
+
+    .marquee-item:nth-child(n+3) {
+        padding-top:8px;
+        border-top:1px solid #c0916828;
     }
 
     section {
-        padding:75px 0;
+        padding:68px 0;
+    }
+
+    .section-title {
+        font-size:38px;
+        line-height:1.12;
+    }
+
+    .section-desc {
+        line-height:1.75;
     }
 
     .intro-grid {
         grid-template-columns:1fr;
-        gap:35px;
+        gap:32px;
     }
 
     .intro-image {
-        height:320px;
+        height:280px;
+    }
+
+    .intro-text p {
+        font-size:12px;
+        line-height:1.85;
     }
 
     .category-list {
         justify-content:flex-start;
-        gap:8px;
+        flex-wrap:nowrap;
+        overflow-x:auto;
+        margin:28px -5% 32px;
+        padding:0 5% 8px;
+        scrollbar-width:none;
+    }
+
+    .category-list::-webkit-scrollbar {
+        display:none;
     }
 
     .category-btn {
-        padding:10px 13px;
+        flex:0 0 auto;
+        padding:11px 14px;
+        white-space:nowrap;
     }
 
     .menu-grid {
-        gap:13px;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
     }
 
     .product-image {
-        height:190px;
+        height:145px;
     }
 
     .product-info {
-        padding:14px;
+        padding:12px;
     }
 
     .product-info h3 {
+        min-height:42px;
         font-size:17px;
+        line-height:1.25;
     }
 
     .product-info p {
+        min-height:48px;
         font-size:10px;
+        line-height:1.6;
     }
 
     .product-bottom {
-        gap:5px;
+        gap:6px;
+        margin-top:12px;
+        align-items:flex-end;
     }
 
     .price {
         font-size:12px;
+        white-space:nowrap;
     }
 
     .order-btn {
-        padding:8px;
+        min-height:38px;
+        padding:7px 8px;
         font-size:9px;
+        white-space:nowrap;
+    }
+
+    .promo {
+        background:
+        linear-gradient(180deg,#241710bf,#241710ed),
+        url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1000')
+        center/cover;
+    }
+
+    .promo h2 {
+        font-size:40px;
+        line-height:1.12;
     }
 
     .service-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:12px;
+    }
+
+    .service-card {
+        padding:22px 16px;
+    }
+
+    .service-card:last-child {
+        grid-column:1 / -1;
+        width:calc((100% - 12px) / 2);
+        justify-self:center;
+    }
+
+    .service-card h3 {
+        min-height:48px;
+        font-size:18px;
+        line-height:1.25;
+    }
+
+    .service-card p {
+        font-size:10px;
+        line-height:1.7;
+    }
+
+    .contact-info {
+        display:grid;
         grid-template-columns:1fr;
+        gap:24px;
     }
 
     .footer-content {
         flex-direction:column;
         text-align:center;
     }
-
-    .contact-info {
-        gap:25px;
-    }
 }
 
 @media(max-width:380px) {
+    .hero h1 {
+        font-size:42px;
+    }
+
+    .hero {
+        min-height:600px;
+    }
+
+    .section-title {
+        font-size:34px;
+    }
+
     .menu-grid {
-        grid-template-columns:1fr;
+        gap:10px;
     }
 
     .product-image {
-        height:230px;
+        height:130px;
     }
 
-    .hero h1 {
-        font-size:46px;
+    .product-info {
+        padding:10px;
+    }
+
+    .product-info h3 {
+        font-size:16px;
+    }
+
+    .product-bottom {
+        flex-direction:column;
+        align-items:stretch;
+    }
+
+    .order-btn {
+        width:100%;
     }
 }
 </style>
@@ -673,7 +905,6 @@ footer p {
 <body>
 
 <div class="topbar">
-    A LITTLE MORE THAN JUST COFFEE · EST. 2026
 </div>
 
 <header>
@@ -681,7 +912,7 @@ footer p {
 
     <a class="logo" href="#home">NOIRÉ<span>.</span></a>
 
-    <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+    <button class="menu-toggle" type="button" onclick="toggleMenu()" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navLinks">☰</button>
 
     <div class="nav-links" id="navLinks">
         <a href="#home" onclick="closeMenu()">HOME</a>
@@ -698,7 +929,6 @@ footer p {
 <section class="hero" id="home">
 <div class="container hero-content">
 
-    <div class="eyebrow">COFFEE · FOOD · GOOD MOMENTS</div>
 
     <h1>More Taste,<br>More <em>Moments.</em></h1>
 
@@ -714,8 +944,13 @@ footer p {
 </div>
 </section>
 
-<div class="marquee">
-    GOOD COFFEE · FRESH FOOD · SWEET DESSERT · HAPPY MOMENTS
+<div class="marquee" aria-label="Coffee, food, dessert, and happy moments">
+    <div class="marquee-track">
+        <div class="marquee-item">GOOD COFFEE</div>
+        <div class="marquee-item">FRESH FOOD</div>
+        <div class="marquee-item">SWEET DESSERT</div>
+        <div class="marquee-item">HAPPY MOMENTS</div>
+    </div>
 </div>
 
 <!-- ABOUT -->
@@ -730,7 +965,6 @@ footer p {
 
     <div class="intro-text">
 
-        <div class="section-label">01 — WELCOME TO NOIRÉ</div>
 
         <h2 class="section-title">
             Your Favorite Place To <em>Unwind.</em>
@@ -760,7 +994,6 @@ footer p {
 
     <div class="section-header">
 
-        <div class="section-label">02 — TASTE SOMETHING SPECIAL</div>
 
         <h2 class="section-title">Explore Our <em>Menu.</em></h2>
 
@@ -810,7 +1043,6 @@ footer p {
 
     <div class="section-heading">
 
-        <div class="section-label">03 — THE NOIRÉ EXPERIENCE</div>
 
         <h2 class="section-title">More Than A <em>Café.</em></h2>
 
@@ -858,7 +1090,6 @@ footer p {
 <section class="contact" id="contact">
 <div class="container contact-content">
 
-    <div class="section-label">04 — COME VISIT US</div>
 
     <h2 class="section-title">
         Let's Make Some <em>Memories.</em>
@@ -904,7 +1135,7 @@ footer p {
 
     <div class="socials">
         <a href="#contact">INSTAGRAM</a>
-        <a href="#contact">WHATSAPP</a>
+        <a href="#" onclick="contactUs();return false">WHATSAPP</a>
     </div>
 
 </div>
@@ -913,7 +1144,7 @@ footer p {
 <script>
 
 // GANTI DENGAN NOMOR WHATSAPP KAMU
-const whatsappNumber = "6281234567890";
+const whatsappNumber = "6285216379734";
 
 // DATA MENU
 const products = [
@@ -1186,10 +1417,8 @@ function orderProduct(product) {
         `Harga: ${formatPrice(product.price)}\n\n` +
         `Apakah menu ini tersedia?`;
 
-    window.open(
-        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
-        "_blank"
-    );
+    window.location.href =
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 }
 
@@ -1199,20 +1428,28 @@ function contactUs() {
     const message =
         "Halo NOIRÉ Café, saya ingin bertanya tentang menu dan layanan.";
 
-    window.open(
-        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`,
-        "_blank"
-    );
+    window.location.href =
+        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
 
 }
 
 // MOBILE NAVIGATION
 function toggleMenu() {
-    document.getElementById("navLinks").classList.toggle("active");
+    const navLinks = document.getElementById("navLinks");
+    const toggleButton = document.querySelector(".menu-toggle");
+    const isOpen = navLinks.classList.toggle("active");
+
+    toggleButton.setAttribute("aria-expanded", isOpen);
+    toggleButton.setAttribute("aria-label", isOpen ? "Tutup navigasi" : "Buka navigasi");
 }
 
 function closeMenu() {
-    document.getElementById("navLinks").classList.remove("active");
+    const navLinks = document.getElementById("navLinks");
+    const toggleButton = document.querySelector(".menu-toggle");
+
+    navLinks.classList.remove("active");
+    toggleButton.setAttribute("aria-expanded", "false");
+    toggleButton.setAttribute("aria-label", "Buka navigasi");
 }
 
 // TAMPILKAN SEMUA MENU
